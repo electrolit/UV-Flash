@@ -1,0 +1,87 @@
+/* Simulated radio: same frame format, per-session sector erase and NOR flash behavior as the firmware.
+   maxRec is the highest record the firmware lets the cable reach: 1015 with bands, 999 before them. */
+class FakeRadio {
+  constructor(image, maxRec = 1015) {
+    this.flash = new Uint8Array(0x8000).fill(0xFF);
+    this.flash.set(image);
+    this.maxRec = maxRec;
+    this.reset();
+    this.erases = []; this.writes = 0; this.reads = 0; this.ends = 0; this.handshakes = 0;
+    this.dropEvery = 0; this.corruptAddr = -1; this.dieAfterWrites = -1; this.silent = false; this.sent = 0;
+    // The app data area from 0x194000: the 5120-byte satellite table the quick messages live in.
+    this.data = new Uint8Array(5120).fill(0xFF); this.dataErases = 0; this.noQuick = false; this.corruptQuick = -1;
+  }
+  reset() { this.session = false; this.mask = 0; this.rx = []; }
+  get writable() {
+    const self = this;
+    return this._w || (this._w = new WritableStream({ write(chunk) { self.feed(chunk); } }));
+  }
+  get readable() {
+    const self = this;
+    return this._r || (this._r = new ReadableStream({ start(c) { self.ctrl = c; } }));
+  }
+  async open() { this._w = null; this._r = null; void this.writable; void this.readable; this.reset(); this.isOpen = true; }
+  async setSignals() {}
+  async close() { this.isOpen = false; }
+  reply(bytes) { if (this.isOpen) this.ctrl.enqueue(Uint8Array.from(bytes)); }
+  frame(cmd, addr, data = []) {
+    const body = [cmd, addr >> 8, addr & 255, data.length >> 8, data.length & 255, ...data];
+    const c = crc16(body);
+    return [0xA6, ...body, c >> 8, c & 255];
+  }
+  feed(chunk) {
+    if (this.silent) return;
+    this.rx.push(...chunk);
+    if (!this.session) {
+      const s = String.fromCharCode(...this.rx);
+      if (s.includes("PROGRAMBF-5RH")) { this.rx = []; this.session = true; this.mask = 0; this.handshakes++; this.reply([0x06]); }
+      else if (this.rx.length > 64) this.rx = [];
+      return;
+    }
+    while (this.rx.length >= 8) {
+      if (this.rx[0] !== 0xA6) { this.rx.shift(); continue; }
+      const n = this.rx[4] << 8 | this.rx[5];
+      if (this.rx.length < 8 + n) return;
+      const f = this.rx.splice(0, 8 + n);
+      this.handle(f[1], f[2] << 8 | f[3], f.slice(6, 6 + n), f[6 + n] << 8 | f[7 + n], f.slice(1, 6 + n));
+    }
+  }
+  handle(cmd, addr, data, crc, body) {
+    if (crc !== crc16(body)) { this.reply(this.frame(0xEE, addr, [1])); return; }
+    this.sent++;
+    if (this.dropEvery && this.sent % this.dropEvery === 0) return;
+    if (cmd === 0x52) {
+      this.reads++;
+      if (addr % 32 || addr / 32 > this.maxRec) { this.reply(this.frame(0xEE, addr, [2])); return; }
+      this.reply(this.frame(0x52, addr, [...this.flash.subarray(addr, addr + 32)]));
+    } else if (cmd === 0x57) {
+      if (data.length !== 32 || addr % 32 || addr / 32 > this.maxRec) { this.reply(this.frame(0xEE, addr, [2])); return; }
+      if (this.dieAfterWrites === 0) { this.silent = true; return; }
+      if (this.dieAfterWrites > 0) this.dieAfterWrites--;
+      const sector = addr >> 12;
+      if (!(this.mask & 1 << sector)) { this.mask |= 1 << sector; this.flash.fill(0xFF, sector << 12, (sector + 1) << 12); this.erases.push(sector); }
+      this.writes++;
+      for (let i = 0; i < 32; i++) {
+        const v = addr + i === this.corruptAddr ? 0x00 : data[i];
+        this.flash[addr + i] &= v;
+      }
+      this.reply(this.frame(0x57, addr));
+    } else if (cmd === 0x44 && !this.noQuick) {
+      // Raw flash read: the address is in 64-byte units.
+      const at = addr * 64 - 0x194000, out = new Array(64).fill(0xFF);
+      if (at >= 0 && at + 64 <= this.data.length) for (let i = 0; i < 64; i++) out[i] = this.data[at + i];
+      this.reply(this.frame(0x44, addr, out));
+    } else if (cmd === 0x53 && !this.noQuick) {
+      // Satellite table: 512-byte chunks; the one at 0 erases both sectors first.
+      if (data.length !== 512 || addr % 512 || addr + 512 > this.data.length) { this.reply(this.frame(0xEE, addr, [2])); return; }
+      if (addr === 0) { this.data.fill(0xFF); this.dataErases++; }
+      for (let i = 0; i < 512; i++) this.data[addr + i] &= addr + i === this.corruptQuick ? 0 : data[i];
+      this.reply(this.frame(0x53, addr));
+    } else if (cmd === 0x45) {
+      this.ends++;
+      this.reply(this.frame(0x45, addr));
+      this.session = false;
+    } else this.reply(this.frame(0xEE, addr, [3]));
+  }
+}
+

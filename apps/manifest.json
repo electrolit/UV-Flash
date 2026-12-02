@@ -1,0 +1,160 @@
+{
+  "schema": 2,
+  "installMode": "complete",
+  "hardware": "5RHNRFB-YP07",
+  "mainFirmware": "Home v5.8",
+  "abi": 3737523945,
+  "logo": {
+    "file": "./boot/mountains.rgb565",
+    "bytes": 40960,
+    "width": 160,
+    "height": 128,
+    "sha256": "a2d00bb294ef6f685a35ebe3bd70c51956b9d9ce1a174828a2657d416deb2812"
+  },
+  "packs": {
+    "light": [
+      {
+        "name": "SETTINGS",
+        "file": "./apps/settings.app",
+        "slot": 0,
+        "bytes": 21184,
+        "sha256": "0f589d23ff6a5903ea6d8d24000513cfe2d16cfaca6ac63c3e9aa167a82c3b0a"
+      },
+      {
+        "name": "CHAN MGR",
+        "file": "./apps/chanmgr.app",
+        "slot": 1,
+        "bytes": 7808,
+        "sha256": "6405addacc7ba4d0a91ad7ab0f7b0b0790f5efef8acbfdb8a8645dd0f949de0f"
+      },
+      {
+        "name": "SEARCH/QT SCAN",
+        "file": "./apps/searchqt.app",
+        "slot": 2,
+        "bytes": 3692,
+        "sha256": "01f10e5172778f9b639af7f25e074015722b4503b0be5b2537486cf46ee8fca5"
+      },
+      {
+        "name": "SCOPE",
+        "file": "./apps/scope-light.app",
+        "slot": 3,
+        "bytes": 7344,
+        "sha256": "7243dd84144da35620ad8c133b14f989dbefe2b8acb3fdd0429a894880da7653"
+      },
+      {
+        "name": "BAND SWEEP",
+        "file": "./apps/bandsweep.app",
+        "slot": 4,
+        "bytes": 6756,
+        "sha256": "39add695049d597c61f79bb4e47d0a51a9f842a4508a30646218088578528653"
+      },
+      {
+        "name": "FOX HUNT",
+        "file": "./apps/foxhunt.app",
+        "slot": 5,
+        "bytes": 5024,
+        "sha256": "311815efd304467c9f85c2dfab79910654096029f57fd49e8f6419acb126f89d"
+      },
+      {
+        "name": "RPT FINDER",
+        "file": "./apps/rptfinder.app",
+        "slot": 6,
+        "bytes": 5440,
+        "sha256": "369fc5141dd9d3acf8e7fabf47807c739a39cdcffcc041450fc5a505e18fbbeb"
+      },
+      {
+        "name": "TEXT",
+        "file": "./apps/text.app",
+        "slot": 7,
+        "bytes": 7886,
+        "sha256": "6e947213f49d766299f15805b8df6971bda28fef155529662b73a6831d024d45"
+      },
+      {
+        "name": "FM",
+        "file": "./apps/fm-light.app",
+        "slot": 8,
+        "bytes": 5776,
+        "sha256": "f77d8e2f513f1d6ff79edb333d9167297bbe87f9b8c6f576457085f8af62869e"
+      },
+      {
+        "name": "SPECTRUM",
+        "file": "./apps/spectrum-light.app",
+        "slot": 9,
+        "bytes": 6140,
+        "sha256": "88fd03677e184a8f3c6ba1303ae7256360c66d7a4cdb20e5e868f41576b51a02"
+      }
+    ],
+    "dark": [
+      {
+        "name": "SETTINGS",
+        "file": "./apps/settings.app",
+        "slot": 0,
+        "bytes": 21184,
+        "sha256": "0f589d23ff6a5903ea6d8d24000513cfe2d16cfaca6ac63c3e9aa167a82c3b0a"
+      },
+      {
+        "name": "CHAN MGR",
+        "file": "./apps/chanmgr.app",
+        "slot": 1,
+        "bytes": 7808,
+        "sha256": "6405addacc7ba4d0a91ad7ab0f7b0b0790f5efef8acbfdb8a8645dd0f949de0f"
+      },
+      {
+        "name": "SEARCH/QT SCAN",
+        "file": "./apps/searchqt.app",
+        "slot": 2,
+        "bytes": 3692,
+        "sha256": "01f10e5172778f9b639af7f25e074015722b4503b0be5b2537486cf46ee8fca5"
+      },
+      {
+        "name": "SCOPE",
+        "file": "./apps/scope-dark.app",
+        "slot": 3,
+        "bytes": 7344,
+        "sha256": "9881f246733531c6e2969aec592e57897a2be859c53fe659146c6d4344c5c30d"
+      },
+      {
+        "name": "BAND SWEEP",
+        "file": "./apps/bandsweep.app",
+        "slot": 4,
+        "bytes": 6756,
+        "sha256": "39add695049d597c61f79bb4e47d0a51a9f842a4508a30646218088578528653"
+      },
+      {
+        "name": "FOX HUNT",
+        "file": "./apps/foxhunt.app",
+        "slot": 5,
+        "bytes": 5024,
+        "sha256": "311815efd304467c9f85c2dfab79910654096029f57fd49e8f6419acb126f89d"
+      },
+      {
+        "name": "RPT FINDER",
+        "file": "./apps/rptfinder.app",
+        "slot": 6,
+        "bytes": 5440,
+        "sha256": "369fc5141dd9d3acf8e7fabf47807c739a39cdcffcc041450fc5a505e18fbbeb"
+      },
+      {
+        "name": "TEXT",
+        "file": "./apps/text.app",
+        "slot": 7,
+        "bytes": 7886,
+        "sha256": "6e947213f49d766299f15805b8df6971bda28fef155529662b73a6831d024d45"
+      },
+      {
+        "name": "FM",
+        "file": "./apps/fm-dark.app",
+        "slot": 8,
+        "bytes": 5752,
+        "sha256": "a2f735515d224f72fd02b9f555ecba387c22c94bc737bc37ebec72dcadf62f94"
+      },
+      {
+        "name": "SPECTRUM",
+        "file": "./apps/spectrum-dark.app",
+        "slot": 9,
+        "bytes": 6148,
+        "sha256": "21c07709b9776f809819e7e59d1eda43dcba54b6073a9c17663757075af93e76"
+      }
+    ]
+  }
+}

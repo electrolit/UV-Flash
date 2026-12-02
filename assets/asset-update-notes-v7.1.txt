@@ -1,0 +1,8 @@
+Asset update notes — v7.1
+Tools: built-in image_gen edits; WebP optimization for the background.
+
+assets/radio-workshop-realistic.webp
+Approved hardware-corrected background. Source reference: real Baofeng UV-5RH product photograph. The edit removes the invented orange side ring/button and orange antenna/volume bands, restores the real speaker slot pattern and keypad, and uses a plain black charging cradle. Dark left negative space, cyan workshop lighting and right-side radio composition are retained.
+
+assets/scope-guide-en-current.png
+Edit prompt: Precise small text edit to this existing Scope quick guide infographic. Preserve original dimensions, white background, all button instructions, all blue callout lines and endpoints, radio photograph, physical buttons and screen image, main heading SCOPE QUICK GUIDE, all layout and all other lettering exactly as shown. Make ONLY TWO changes: replace the top subtitle Baofeng UV-5RH Home v5.5 with only Baofeng UV-5RH, centered in the same font and weight; remove the small Guide for v5.5 text in the lower-right corner and replace that area with white. Keep the bottom-left Number keys and arrows work while Scope is active sentence unchanged. Keep every control instruction, arrow and endpoint intact. No version suffixes at the top or bottom.

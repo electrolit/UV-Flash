@@ -1,0 +1,9 @@
+Historical first background prompt; superseded by the hardware-corrected asset. See asset-update-notes-v7.1.txt.
+
+Asset: radio-workshop.webp
+Tool: built-in image_gen (image edit), then WebP format optimization.
+Reference: the approved UV Flash premium desktop mockup.
+Purpose: decorative website background; all interface controls are real HTML/CSS.
+
+Prompt:
+Edit this design image into a CLEAN WEBSITE BACKGROUND PHOTO ASSET ONLY. Preserve the photographic handheld black Baofeng UV-5RH radio, charging cradle, cyan rim lights and small orange highlights on the RIGHT exactly in the same style, position and scale. Preserve blurry workshop background and dark desk underneath. REMOVE absolutely ALL website interface elements: entire top navbar including logo and buttons, all headings, all Light/Dark selector cards, all screen preview cards, all installation panels, all numbered circles, all page text, all icons, all badges and footnotes. Replace the removed website interface on the LEFT 60 percent of canvas with a smooth nearly black navy workshop background with minimal out-of-focus light detail, usable as clear empty negative space for real HTML text. Keep the handheld radio on the RIGHT 40 percent, antenna partly cropped at the top. Do NOT recenter the radio into the left negative space. No new overlay graphics or page typography. Radio body labels and its small physical display may remain photographic. Canvas wide landscape around1600x1000. Maintain premium realistic cyan/orange workshop photograph aesthetic. This file will be behind real website controls, so there must be NO UI content at all, only the radio scene with dark empty left background.

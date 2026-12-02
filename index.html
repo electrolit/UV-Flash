@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+
+<html data-appearance="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<script>try{const p=localStorage.getItem('uv-workbench-appearance');if(p==='light'||p==='dark')document.documentElement.dataset.appearance=p;}catch{}</script><meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="Local USB firmware updates, channel editing and quick messages for the UV-5RH YP07 custom firmware." name="description"/>
+<meta content="#04121b" name="theme-color"/>
+<title>UV Flash — Radio Workbench</title>
+<link href="assets/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="css/channels.css" rel="stylesheet"/>
+<link href="css/app.css" rel="stylesheet"/>
+<script src="js/main.js" type="module"></script>
+<link href="css/workbench.css" rel="stylesheet"/><link href="css/premium.css" rel="stylesheet"/></head>
+<body data-view="firmware"><div aria-hidden="true" class="site-scene"></div>
+<div class="header-shell"><header class="app-header"><a aria-label="UV Flash home" class="brand" href="#firmware"><span aria-hidden="true" class="brand-mark"><svg aria-hidden="true" fill="none" viewbox="0 0 56 48"><path d="M3 25h6l6-14 8 28 9-33 8 29 6-14h7" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path></svg></span><span>UV FLASH<small>RADIO WORKBENCH</small></span></a><nav aria-label="Radio tools" class="app-nav" role="tablist"><button aria-controls="firmware-panel" aria-selected="true" data-tab="firmware" id="tab-firmware" role="tab">Firmware</button><button aria-controls="channels-panel" aria-selected="false" data-tab="channels" id="tab-channels" role="tab">Channels &amp; Messages</button><button aria-controls="guide-panel" aria-selected="false" data-tab="guide" id="tab-guide" role="tab">Getting started</button><span aria-live="polite" class="nav-caption" id="connection-state">No radio session</span></nav><div class="header-right"><span class="device-label">UV-5RH <span>YP07</span></span><button aria-label="Switch page appearance" class="icon-button" id="appearance" title="Switch page appearance"><svg aria-hidden="true" class="moon-icon" fill="none" viewbox="0 0 24 24"><path d="M20 14.1A8.8 8.8 0 0 1 9.9 4 8.8 8.8 0 1 0 20 14.1Z" fill="currentColor"></path><path d="m17 3 .6 1.5L19 5l-1.4.5L17 7l-.5-1.5L15 5l1.5-.5L17 3Z" fill="currentColor"></path></svg><svg aria-hidden="true" class="sun-icon" fill="none" viewbox="0 0 24 24"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7"></circle><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"></path></svg></button></div></header></div>
+<main class="app-main">
+<div class="browser-notice hidden" id="browser-notice" role="status"><strong>Browse and edit here. Install from a compatible computer.</strong><span>This browser does not provide USB radio access. You can still preview themes, edit lists and messages, and save files. For installation, open this page in desktop Chrome or Edge over HTTPS or localhost.</span></div>
+<section aria-labelledby="tab-firmware" id="firmware-panel" role="tabpanel">
+<div class="page-heading"><div><p class="eyebrow">BAOFENG UV-5RH</p><h1>Firmware &amp; apps</h1><p>Choose a theme, then install its firmware and matching apps.</p></div></div>
+<div aria-label="Firmware theme" class="theme-grid"><button aria-label="Select Light firmware" aria-pressed="false" class="theme-card" data-select-theme="light"><span class="theme-info"><span class="theme-name"><span class="theme-check"><svg aria-hidden="true" viewbox="0 0 20 20"><path d="m4 10 4 4 8-8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path></svg></span>Light</span><span class="theme-version">Home v5.8</span><span class="tested-badge">Tested on YP07</span></span><img alt="Actual Light Home Scope bitmap preview" height="128" src="assets/light.png" width="160"/></button><button aria-label="Select Dark firmware" aria-pressed="true" class="theme-card" data-select-theme="dark"><span class="theme-info"><span class="theme-name"><span class="theme-check"><svg aria-hidden="true" viewbox="0 0 20 20"><path d="m4 10 4 4 8-8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path></svg></span>Dark</span><span class="theme-version">Home v5.8</span><span class="tested-badge">Tested on YP07</span></span><img alt="Actual Dark Home Scope bitmap preview" height="128" src="assets/dark.png" width="160"/></button></div><div class="install-panel"><div class="pack-summary"><span aria-hidden="true" class="pack-icon"><svg fill="none" viewbox="0 0 40 40"><path d="m4 13 16-8 16 8-16 8-16-8Zm0 8 16 8 16-8M4 29l16 8 16-8" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg></span><div><strong id="selected-pack-title">Dark complete pack</strong><span id="selected-pack-apps">10 apps · Mountains boot screen</span></div></div><button aria-controls="flow-firmware" aria-expanded="false" class="flow-toggle" data-flow="firmware" data-theme="dark"><span class="step">1</span><span class="flow-label"><strong>Firmware</strong><small>Radio in boot mode</small></span><span class="flow-action"><span id="action-label-firmware">Install Dark firmware</span><svg aria-hidden="true" class="chevron" viewbox="0 0 16 16"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"></path></svg></span></button><div class="flow-slot" data-slot="firmware"><div class="flow-content" hidden="" id="flow-firmware">
+<section class="panel"><h2>Prepare your firmware</h2><div class="release-line"><span id="firmware-version">Loading release…</span><span>Saved channels stay in place</span></div><p class="muted" id="firmware-release-note"></p><button class="text-button" id="prepare-firmware">Download &amp; verify firmware</button><p aria-live="polite" class="status-line" id="firmware-file-status">No firmware loaded yet.</p></section>
+<section class="panel"><h2><span class="step">2</span>Connect in boot mode</h2><ol class="boot-steps"><li>Turn the radio <strong>off</strong>.</li><li>Hold <strong>both small side buttons beside PTT</strong> — the upper and lower side buttons. <strong>Do not press PTT itself.</strong></li><li>Keep holding both buttons and turn the radio <strong>on</strong>.</li><li>The screen must stay <strong>black</strong>. Release the buttons, seat the programming cable fully and click <strong>Connect to radio</strong>.</li></ol><p class="muted">This is boot mode. Holding keypad 8 is a different operation: it checks the factory version screen.</p><button class="primary" id="connect-boot">Connect to radio</button><button class="text-button hidden" id="disconnect-boot">Disconnect</button><p aria-live="polite" class="status-line" id="boot-status">Waiting for a bootloader connection.</p><details class="cable-help"><summary>No COM port? Check the cable driver</summary><p>The programming cable needs a USB-to-serial driver. If your cable already appears under <strong>Ports (COM &amp; LPT)</strong> and works, no driver change is needed.</p><p>In Windows Device Manager, unplug and reconnect the cable to identify its entry. If it appears under <strong>Other devices</strong> or has a yellow warning, identify the cable chip and install its manufacturer's matching driver.</p><ul class="driver-links"><li><strong>CH340 / CH341:</strong> <a href="https://www.wch.cn/downloads/CH341SER_EXE.html" rel="noopener noreferrer" target="_blank">WCH official Windows driver</a></li><li><strong>CP210x:</strong> <a href="https://www.silabs.com/software-and-tools/usb-to-uart-bridge-vcp-drivers" rel="noopener noreferrer" target="_blank">Silicon Labs official VCP drivers</a></li><li><strong>PL2303:</strong> <a href="https://www.prolific.com.tw/portfolio-item/pl2303gs/" rel="noopener noreferrer" target="_blank">Prolific official product and driver support</a> — check support for your exact chip revision and Windows version.</li></ul><p>Reconnect the cable after installation, then click <strong>Connect to radio</strong> and choose its COM port. Close CHIRP, CPS and any other application using the same port. The COM number identifies the cable connection, not the radio model.</p></details><details class="compatibility" id="hardware-compatibility"><summary>Hardware compatibility — read before confirming</summary><div class="hardware-instructions"><h3>Check the factory version screen first</h3><ol><li>Turn the radio <strong>off</strong>.</li><li>Hold the keypad <strong>8</strong> button and turn the radio <strong>on</strong>.</li><li>Read the factory identification screen. The tested unit displays:</li></ol><pre class="factory-screen">5RHNRFB-YP07
+VER:V0.13
+Factory</pre><p><strong>The hardware code must match 5RHNRFB-YP07 exactly.</strong> V0.13 is the original firmware version on the tested unit. If the hardware code is different, unreadable or unknown, <strong>do not install this firmware</strong>.</p><p>If custom firmware is already installed, this factory screen may no longer be available. Use a photo or record made before the original firmware was replaced. A USB cable name or bootloader reply does not identify the radio.</p></div></details><p class="muted" id="compatibility-hint">Open the hardware compatibility instructions above to enable the confirmation.</p><label class="confirm-model"><input aria-describedby="compatibility-hint" disabled="" id="confirm-model" type="checkbox"/>I read the instructions and independently verified that this radio is 5RHNRFB-YP07.</label></section>
+<section class="flash-action"><div class="warning-box risk-warning"><strong>WARNING — NO RETURN TO THE ORIGINAL OEM FIRMWARE</strong><p>No full OEM firmware dump is available for this supported hardware. A backup of channels, settings or messages is <strong>not a full firmware dump</strong> and cannot restore the factory software.</p><p>You remain free to install other custom firmware later. This website imposes no restriction on doing so; the other firmware must still be compatible with the radio's hardware.</p><p><strong>Proceed entirely at your own risk.</strong> You are responsible for choosing the correct radio and firmware. We accept no responsibility for damage, loss of function or mistakes caused by installing this firmware on hardware outside its supported list. The supported hardware for this release is <strong>5RHNRFB-YP07 only</strong>.</p></div><button class="primary wide-button" disabled="" id="flash-firmware">Install firmware</button><progress aria-label="Firmware write progress" id="firmware-progress" max="60" value="0"></progress><div class="progress-label"><span aria-live="polite" id="firmware-progress-label">Prepare the file and connect to continue.</span><span id="firmware-count">0 / 60</span></div><p class="muted">The whole file is loaded before writing. Internet is not needed during the USB transfer. Keep the cable connected and this page open.</p><details><summary>Transfer log</summary><pre aria-label="Firmware transfer log" id="firmware-log"></pre></details></section>
+</div></div><button aria-controls="flow-apps" aria-expanded="false" class="flow-toggle" data-flow="apps" data-theme="dark"><span class="step">2</span><span class="flow-label"><strong>Complete pack</strong><small>Radio on · normal screen</small></span><span class="flow-action"><span id="action-label-apps">Install Dark pack</span><svg aria-hidden="true" class="chevron" viewbox="0 0 16 16"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"></path></svg></span></button><div class="flow-slot" data-slot="apps"><div class="flow-content" hidden="" id="flow-apps"><section class="panel"><h2>Install <span id="apps-theme">Dark</span> complete pack</h2><p><strong>First install: finish Step 1 (firmware) first.</strong> Then turn the radio on normally, leave its main screen visible and connect the cable. Do not use boot mode for this step.</p><p class="muted" id="apps-pack-description">All ten app slots are replaced in the correct order, including Settings, channel management, scan tools, TEXT and FM. The mountains boot image is included.</p><div class="boot-pack-preview"><img alt="Included mountains Baofeng boot image" height="128" src="boot/mountains.png" width="160"/><p><strong>Mountains startup included</strong><span>The firmware keeps its CRT/static effect. If boot display was disabled in Settings, enable it to see the image.</span></p></div><label class="confirm-model"><input id="apps-model" type="checkbox"/>I verified this radio is 5RHNRFB-YP07 and have installed the selected Home v5.8 firmware (Step 1).</label><div class="session-actions"><button class="primary" disabled="" id="apps-connect">Connect to radio</button><button hidden="" id="apps-disconnect">Disconnect</button></div><p class="status-line" id="apps-status" role="status">Connect in normal mode to check the installed apps.</p><ul class="app-plan" id="apps-plan"></ul><p class="muted">A backup of all ten app slots, the current boot image and user data downloads before any erase. Old apps and duplicate copies within these slots are removed. Every app slot and the new boot image are read back and checked. Channels, settings, FM favourites and messages are preserved.</p><button class="primary wide-button" disabled="" id="apps-write">Back up &amp; install complete pack</button><progress aria-label="App installation progress" id="apps-progress" max="100" value="0"></progress><details class="transfer-details"><summary>App transfer log</summary><pre id="apps-log"></pre></details></section></div></div></div><div class="firmware-notes"><p>First install: firmware in boot mode, then the complete pack in normal mode. Both steps are required.</p><p>Supported hardware: <strong>5RHNRFB-YP07 only</strong></p></div></section>
+<section aria-labelledby="tab-channels" hidden="" id="channels-panel" role="tabpanel"><div class="page-heading"><div><p class="eyebrow">YOUR FREQUENCIES, ORGANIZED</p><h1>Channels &amp; Messages</h1><p>Read, edit and save your channel list. Changes stay here until you write them.</p></div><span class="badge">Radio on · normal screen</span></div><div aria-label="Library tools" class="library-tabs"><button data-library="channels">Channel library</button><button data-library="messages">Message shortcuts</button></div>
+<div class="editor-header">
+<span class="eyebrow">CHANNEL LIBRARY</span>
+<span class="muted" id="source"></span>
+<span class="spacer"></span>
+<button class="hidden" id="quickBtn">Quick messages</button>
+<button disabled="" id="previousList">Previous list</button><button disabled="" id="nextList">Next list</button><button class="hidden" id="changeList">Choose another list</button>
+</div>
+<div class="channel-content">
+<div class="panel hidden" id="noSerial"><p style="margin:0"><b>This browser can't reach the radio.</b> Open this file in Chrome or Edge to read or write the radio.</p></div>
+<div class="panel"><p id="notice" role="status">Plug in the cable, turn the radio on and leave it on its main screen. Close any other program using the cable.</p></div>
+<section class="panel" id="start">
+<h2>Build your channel library</h2><p class="muted">Read your radio, choose a starter collection or open a saved file. You can switch collections without losing your edits.</p>
+<div class="choices">
+<button class="choice" id="startRadio"><span class="choice-kicker">LIVE RADIO</span><b>Read your radio</b><span>Edit the channels and bands already on it.</span></button>
+<button class="choice" id="startUk"><span class="choice-kicker">LOCAL COLLECTION</span><b>UK / London</b><span>26 channels in five bands.</span></button>
+<button class="choice" id="startBuiltin"><span class="choice-kicker">EXAMPLE COLLECTION</span><b>Clark County</b><span id="builtinInfo">The channel list that comes with this repo.</span></button>
+<label class="choice filebtn" tabindex="0"><b>Open a file</b><span>A list you saved from this page (.csv), or a radio backup (.bin).</span><input accept=".csv,.bin,text/csv" class="hidden" id="fileIn" type="file"/></label>
+<button class="hidden" id="startQuick"><b>Quick messages</b><span>The 10 ready-made messages TEXT sends with VFO/MR. Change them here.</span></button>
+</div>
+</section>
+<section class="hidden" id="work">
+<div class="panel toolbar">
+<input aria-label="Search channels" id="search" placeholder="Search name, frequency or notes" type="search"/>
+<button class="primary" id="addCh">Add channel</button>
+<button id="newBand">New band</button>
+</div>
+<details class="panel help">
+<summary>Organize your bands</summary>
+<ul>
+<li>A band is a set of channels, like Weather or Air. On the radio, press <b>Band</b> to pick one, then hold <b>#</b> to scan it. <b>ALL</b> is always there and scans every channel.</li>
+<li>A scan covers the band's channels that have <b>Scan</b> ticked. Tick a band's bar to tick all of its channels.</li>
+<li><b>New band</b> makes a band, up to 16. Use <b>Add channel</b> on a band's bar to add a channel to it, <b>Edit</b> to rename it, and <b>Delete</b> to remove it.</li>
+<li>A channel can be in more than one band, so it shows under each one. Click a channel to change its bands. <b>✕</b> deletes the channel.</li>
+<li>Nothing changes on the radio until you click <b>Write to radio</b>.</li>
+</ul>
+</details>
+<div id="sections"></div>
+<div class="panel hidden muted" id="noMatch">No channels match.</div>
+</section>
+</div>
+<div class="bar">
+<span id="tally"></span>
+<progress class="hidden" id="prog" max="100" value="0"></progress>
+<span class="spacer"></span>
+<button disabled="" id="saveCsv">Save to file</button>
+<button class="primary" disabled="" id="uploadBtn">Write to radio</button>
+</div>
+<dialog aria-labelledby="editTitle" id="editDlg">
+<h2 id="editTitle">Edit channel</h2>
+<div class="grid">
+<label>Channel number <input id="fNum" max="1000" min="1" type="number"/></label>
+<label>Name (up to 12 characters) <input id="fName" maxlength="12" type="text"/></label>
+<label>Receive MHz <input id="fFreq" inputmode="decimal" type="text"/></label>
+<label>Transmit
+      <select id="fDuplex"><option value="">Same as receive</option><option value="off">Receive only</option><option value="+">Repeater, offset up (+)</option><option value="-">Repeater, offset down (-)</option></select>
+</label>
+<label id="offsetRow">Offset MHz <input id="fOffset" inputmode="decimal" type="text"/></label>
+<label>TX tone <select id="fTx"></select></label>
+<label>RX tone <select id="fRx"></select></label>
+<label>Bandwidth
+      <select id="fMode"><option value="FM">Wide</option><option value="NFM">Narrow</option></select>
+</label>
+<label>Power
+      <select id="fPower"><option value="0">High</option><option value="2">Mid</option><option value="1">Low</option></select>
+</label>
+<label class="check"><input id="fScan" type="checkbox"/> Scan this channel</label>
+<fieldset class="wide"><legend>Bands this channel is in</legend><div id="fBands"></div></fieldset>
+<label class="wide">Notes (kept in the saved file, not on the radio) <input id="fNote" type="text"/></label>
+</div>
+<p class="muted">Tones: a repeater usually needs only a TX tone. To filter out everyone but your own radios, set both to the same tone on every radio.</p>
+<p class="formErr" id="formErr" role="alert"></p>
+<div class="actions">
+<button class="danger" id="delBtn">Delete channel</button>
+<button id="cancelBtn">Cancel</button>
+<button class="primary" id="okBtn">Done</button>
+</div>
+</dialog>
+<dialog aria-labelledby="bandTitle" id="bandDlg">
+<h2 id="bandTitle">New band</h2>
+<div class="grid">
+<label>Name on the Band menu (up to 16) <input id="bName" maxlength="16" placeholder="WEATHER" type="text"/></label>
+<label>Short name on the main screen (up to 5) <input id="bShort" maxlength="5" placeholder="WX" type="text"/></label>
+</div>
+<p class="formErr" id="bandErr" role="alert"></p>
+<div class="actions">
+<button id="bandCancel">Cancel</button>
+<button class="primary" id="bandOk">Save band</button>
+</div>
+</dialog>
+<dialog aria-labelledby="bandDelTitle" id="bandDelDlg">
+<h2 id="bandDelTitle">Delete band?</h2>
+<p id="bandDelText" style="margin:0"></p>
+<div class="actions">
+<button id="bandDelCancel">Cancel</button>
+<button id="bandDelKeep">Delete band, keep channels</button>
+<button class="primary" id="bandDelAll">Delete band and channels</button>
+</div>
+</dialog>
+<dialog aria-labelledby="confirmTitle" id="confirmDlg">
+<h2 id="confirmTitle">Write to radio?</h2>
+<p id="confirmText" style="margin:0"></p>
+<ul id="diffList"></ul>
+<p class="muted" style="margin:0">A backup of the radio's channels downloads first. The radio restarts when it finishes. Don't unplug it until this page says it's done.</p>
+<div class="actions">
+<button id="confirmNo">Cancel</button>
+<button class="primary" id="confirmYes">Write</button>
+</div>
+</dialog>
+</section>
+<section aria-labelledby="tab-channels" hidden="" id="messages-panel" role="tabpanel"><div class="page-heading"><div><p class="eyebrow">LESS TYPING, MORE TALKING</p><h1>Channels &amp; Messages</h1><p>Ten ready-to-send messages for the custom TEXT app.</p></div><span class="badge">Radio on · normal screen</span></div><div aria-label="Library tools" class="library-tabs"><button data-library="channels">Channel library</button><button data-library="messages">Message shortcuts</button></div><section aria-labelledby="quickTitle" class="panel message-editor" id="quickDlg">
+<h2 id="quickTitle">Your message shortcuts</h2>
+<p class="muted" style="margin:0 0 10px">In <b>TEXT</b>, press <b>VFO/MR</b> to see these. Pick one with Up/Down or its number, then press <b>Menu</b> to send it, or <b>#</b> to change it first. Up to 50 characters each; letters become capitals. The list on the radio shows the first 29 characters and the whole message below it.</p>
+<ol id="qList"></ol>
+<p class="muted" id="quickInfo" style="margin:6px 0 0"></p>
+<p class="formErr" id="quickErr" role="alert"></p>
+<div class="actions">
+<button class="danger" id="qDefaults">Use built-in messages</button>
+<button id="qClose">Back to channels</button><button id="qExport">Save messages</button><label class="filebtn">Open messages<input accept=".json,application/json" class="hidden" id="qImport" type="file"/></label>
+<button id="qRead">Read from radio</button>
+<button class="primary" id="qWrite">Write to radio</button>
+</div>
+</section></section>
+<section aria-labelledby="tab-guide" hidden="" id="guide-panel" role="tabpanel"><div class="page-heading"><div><p class="eyebrow">BEFORE YOU CONNECT</p><h1>A little help before you connect</h1><p>Open the topic you need. Everything else stays out of the way.</p></div></div><details class="panel help-card"><summary><strong>Check your hardware</strong><span>Factory version screen · keypad 8</span></summary><div class="help-body"><div class="hardware-instructions"><ol><li>Turn the radio <strong>off</strong>.</li><li>Hold the keypad <strong>8</strong> button and turn the radio <strong>on</strong>.</li><li>Read the factory identification screen. The tested unit displays:</li></ol><pre class="factory-screen">5RHNRFB-YP07
+VER:V0.13
+Factory</pre><p><strong>The hardware code must match 5RHNRFB-YP07 exactly.</strong> V0.13 is the original firmware version on the tested unit. If the hardware code is different, unreadable or unknown, <strong>do not install this firmware</strong>.</p><p>If custom firmware is already installed, this factory screen may no longer be available. Use a photo or record made before the original firmware was replaced. A USB cable name or bootloader reply does not identify the radio.</p></div></div></details><details class="panel help-card"><summary><strong>Enter boot mode</strong><span>For main firmware updates</span></summary><div class="help-body"><ol class="boot-steps"><li>Turn the radio <strong>off</strong>.</li><li>Hold <strong>both small side buttons beside PTT</strong> — the upper and lower side buttons. <strong>Do not press PTT itself.</strong></li><li>Keep holding both buttons and turn the radio <strong>on</strong>.</li><li>The screen must stay <strong>black</strong>. Release the buttons, seat the programming cable fully and click <strong>Connect to radio</strong>.</li></ol><p class="muted">This is boot mode. Holding keypad 8 is a different operation: it checks the factory version screen.</p></div></details><details class="panel help-card" id="cable-drivers"><summary><strong>Programming cable drivers</strong><span>No COM port? Identify your cable chip</span></summary><div class="help-body"><p>This page uses your computer's USB-to-serial driver. It cannot install a driver from inside the browser. A working COM port is needed for firmware, channels and quick messages.</p><ol><li>Connect the programming cable to the computer.</li><li>Open <strong>Windows Device Manager</strong> and look under <strong>Ports (COM &amp; LPT)</strong>. Unplug/reconnect the cable to see which entry belongs to it.</li><li>If it appears under <strong>Other devices</strong>, or shows a yellow warning, open its Properties and identify the USB chip from the device name or <strong>Details → Hardware Ids</strong>. Do not choose a driver based only on the radio model.</li><li>Install the matching driver from the chip manufacturer below, following its instructions. Do not install all drivers.</li><li>Reconnect the cable. Check that it now has a COM port without a warning, then click <strong>Connect to radio</strong> and select that port in the browser. Close other radio programs first.</li></ol><ul class="driver-links"><li><strong>CH340 / CH341:</strong> <a href="https://www.wch.cn/downloads/CH341SER_EXE.html" rel="noopener noreferrer" target="_blank">WCH official Windows driver</a></li><li><strong>CP210x:</strong> <a href="https://www.silabs.com/software-and-tools/usb-to-uart-bridge-vcp-drivers" rel="noopener noreferrer" target="_blank">Silicon Labs official VCP drivers</a></li><li><strong>PL2303:</strong> <a href="https://www.prolific.com.tw/portfolio-item/pl2303gs/" rel="noopener noreferrer" target="_blank">Prolific official product and driver support</a> — check support for your exact chip revision and Windows version.</li></ul><p>If the existing driver works, leave it as it is. Older PL2303 revisions may not be supported by current Windows drivers; check the manufacturer's compatibility information or use a supported cable.</p><p class="muted">USB cable identification does not verify the radio's hardware variant. The YP07 compatibility check is still required before flashing.</p></div></details><div class="guide-grid"><article class="panel"><h2>Firmware updates</h2><p>Use boot mode with a black screen. Both bundled Light and Dark v5.8 builds are SHA-256 checked before transfer.</p><p>Complete first installation has two steps: write the main firmware in boot mode, then install the matching complete pack in normal mode. Step 2 includes all ten apps and the mountains boot image.</p><p>The firmware cannot verify the physical model. Only proceed if you independently confirmed the YP07 variant. Use a well-charged battery.</p></article><article class="panel"><h2>Channels &amp; messages</h2><p>Turn the radio on normally and leave its main screen visible. These tools require our custom programming protocol; they are not an OEM programmer.</p><p>A backup downloads before channel or message writes. Channel changes are read back and checked. Reading or writing ends with a radio restart.</p><p>Close other radio software first. Only one workbench operation can own the cable at a time.</p></article><article class="panel"><h2>If a transfer stops</h2><p>Do not assume an interrupted update succeeded. Reconnect in boot mode and write the complete firmware again if the bootloader still responds.</p><p>For an interrupted complete-pack installation, keep the backup, restart normally and repeat the full pack. It verifies and skips complete slots, and finishes incomplete ones. Channel/message writes have their own backups.</p></article><article class="panel"><h2>About this build</h2><p>Home v5.8 is available in Light and Dark for 5RHNRFB-YP07. Verify the hardware code before writing.</p><p>Channel presets are editable examples, not transmission authorizations or a promise of current local activity.</p><p>Based on the UV5-RM-MOD / bf-5rh-firmware-open projects. <a href="LICENSE">GPL-3.0 license</a> · <a href="firmware/source-v5.8.zip">Corresponding firmware source</a></p></article></div><details class="panel help-card scope-guide" open=""><summary><strong>Home Scope controls</strong><span>Button guide and shortcuts</span></summary><div class="help-body"><img alt="Home Scope button guide in English, including MENU, EXIT, arrow keys and keys 2, 4, 5 and 8" loading="lazy" src="assets/scope-guide-en-current.png"/><p class="muted">Select a peak to listen, keep it in VFO with a long MENU press, or use EXIT to return. The spectrum label shows the cursor frequency and sampled signal strength.</p></div></details></section>
+</main>
+<footer class="app-footer"><span>Local USB connection · Desktop Chrome / Edge</span><span id="global-state" role="status">Your files stay in your browser.</span></footer>
+<dialog id="firmware-confirm"><h2>Install Home firmware?</h2><p>You are about to write <strong id="confirm-release">Light v5.8</strong> to the connected radio. The physical model has not been identified automatically.</p><div class="warning-box risk-warning"><strong>WARNING — NO RETURN TO THE ORIGINAL OEM FIRMWARE</strong><p>No full OEM firmware dump is available for this supported hardware. A backup of channels, settings or messages is <strong>not a full firmware dump</strong> and cannot restore the factory software.</p><p>You remain free to install other custom firmware later. This website imposes no restriction on doing so; the other firmware must still be compatible with the radio's hardware.</p><p><strong>Proceed entirely at your own risk.</strong> You are responsible for choosing the correct radio and firmware. We accept no responsibility for damage, loss of function or mistakes caused by installing this firmware on hardware outside its supported list. The supported hardware for this release is <strong>5RHNRFB-YP07 only</strong>.</p></div><label class="confirm-model"><input id="confirm-no-oem" type="checkbox"/>I understand that OEM firmware cannot be restored from these backups, and I accept full responsibility for the selected hardware and firmware.</label><p>Check that the battery is charged and the cable is secure.</p><div class="actions"><button id="firmware-cancel">Cancel</button><button class="primary" disabled="" id="firmware-confirm-write">Write firmware</button></div></dialog>
+<dialog id="message-confirm"><h2>Write quick messages?</h2><p>A read-backup-write-verify session will replace the ten quick messages. The radio will restart when finished.</p><div class="actions"><button id="message-cancel">Cancel</button><button class="primary" id="message-confirm-write">Write messages</button></div></dialog>
+<dialog id="apps-confirm"><h2>Replace apps and boot image?</h2><p id="apps-confirm-text"></p><p>All ten app slots and the boot image are backed up before writing. A channel/settings backup is not a full OEM firmware dump. Keep the cable connected and the battery charged. The radio restarts when finished.</p><div class="actions"><button id="apps-cancel">Cancel</button><button class="primary" id="apps-confirm-write">Back up &amp; install full pack</button></div></dialog></body>
+</html>

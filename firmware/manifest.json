@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "hardware": "5RHNRFB-YP07",
+  "automaticHardwareIdentification": false,
+  "releases": [
+    {
+      "id": "light",
+      "label": "Light",
+      "version": "5.8",
+      "installable": true,
+      "file": "./firmware/home-v5.8-light.BF",
+      "sha256": "9e1f2049460c9771a10ed62c43c5cfb7006b22bc06c66acaf93bedcdc0e3380f",
+      "payloadBytes": 61076,
+      "note": "Home v5.8 Light for 5RHNRFB-YP07. Then install the matching complete pack (all ten apps and mountains boot image) in normal mode.",
+      "preview": "./assets/light.png"
+    },
+    {
+      "id": "dark",
+      "label": "Dark",
+      "installable": true,
+      "note": "Home v5.8 Dark for 5RHNRFB-YP07. Then install the matching complete pack (all ten apps and mountains boot image) in normal mode.",
+      "preview": "./assets/dark.png",
+      "version": "5.8",
+      "file": "./firmware/home-v5.8-dark.BF",
+      "sha256": "d311f98948a10fe8001e2f0032b46565800131dad69ae1f95b43e8152753962a",
+      "payloadBytes": 61076,
+      "hardwareTested": true
+    }
+  ]
+}
